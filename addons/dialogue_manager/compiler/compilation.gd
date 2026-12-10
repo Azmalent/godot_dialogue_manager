@@ -874,8 +874,7 @@ func extract_import_path_and_name(line: String) -> Dictionary:
 ## Load the configured processor (or the default one is none configured).
 func get_processor() -> DMDialogueProcessor:
 	if processor == null:
-		var processor_path: String = DMSettings.get_setting(DMSettings.DIALOGUE_PROCESSOR_PATH, "")
-		processor = DMDialogueProcessor.new() if processor_path.is_empty() else load(processor_path).new()
+		processor = DMDialogueProcessor.create_configured()
 	return processor
 
 
