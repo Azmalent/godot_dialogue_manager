@@ -52,7 +52,7 @@ Start new dialogue files with this content by default.
 
 ### Use Static IDs as Translation Keys
 
-When enabled, this will use a line's static ID as the translation key when exporting a localisation template from Godot. Usually you'd want this enabled when using CSV translations and disabled when using Gettext translations.
+When enabled, this will use a line's static ID as the translation key when exporting a localisation template from Godot. Usually you'd want this enabled when using CSV translations and disabled when using Gettext translations. Dialogue lines are always translated in the `"dialogue"` context, whichever mode is used.
 
 ### Missing Translations Are Errors
 

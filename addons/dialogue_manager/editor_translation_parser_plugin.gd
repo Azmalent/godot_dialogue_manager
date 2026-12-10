@@ -84,9 +84,11 @@ func _parse_file(path: String) -> Array[PackedStringArray]:
 				key
 			]))
 		else:
+			# Natural text keys are always extracted in the standard dialogue context; the
+			# static ID is a line reference, not a translation context.
 			msgs.append(PackedStringArray([
 				line.text,
-				static_id if has_static_id else "",
+				"dialogue",
 				plural,
 				notes,
 				key

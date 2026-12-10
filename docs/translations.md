@@ -6,7 +6,7 @@ Translations in dialogue work slightly differently depending on whether you have
 
 When enabled, lines will be translated by assuming that the line's static ID (eg. `[ID:SOME_KEY]`) is also the translation key (ie. your translation file is keyed with `SOME_KEY` for that line) and calls to `tr` will include "dialogue" as the context.
 
-When not enabled, lines will be translated by passing the line's text in as the translation key. If a static ID exists it will be passed to `tr` as the context.
+When not enabled, lines will be translated by passing the line's text in as the translation key, with `"dialogue"` as the context. Static IDs stay line references (jumps, `#once`, etc.) but are not used as translation contexts.
 
 ## Custom translation contexts
 
