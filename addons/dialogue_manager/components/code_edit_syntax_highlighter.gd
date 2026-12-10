@@ -7,6 +7,14 @@ var expression_parser: DMExpressionParser = DMExpressionParser.new()
 
 var cache: Dictionary = {}
 
+var _processor: DMDialogueProcessor = null
+
+
+func _get_processor() -> DMDialogueProcessor:
+	if _processor == null:
+		_processor = DMDialogueProcessor.create_configured()
+	return _processor
+
 
 func _clear_highlighting_cache() -> void:
 	cache.clear()
@@ -92,8 +100,10 @@ func _get_line_syntax_highlighting(line: int) -> Dictionary:
 
 			# Highlight character name (but ignore ":" within line ID reference)
 			var split_index: int = dialogue_text.replace("\\:", "??").find(":")
+			var dialogue_index: int = index
 			if dialogue_text.substr(split_index - 3, 3) != "[ID":
 				colors[index + split_index + 1] = { color = theme.text_color }
+				dialogue_index = index + split_index + 1
 			else:
 				# If there's no character name then just highlight the text as dialogue.
 				colors[index] = { color = theme.text_color }
@@ -162,6 +172,9 @@ func _get_line_syntax_highlighting(line: int) -> Dictionary:
 			# Jumps
 			if "=> " in text or "=>< " in text:
 				_highlight_goto(text, colors, index)
+
+			# Let the configured processor highlight any project-specific syntax.
+			_get_processor()._highlight_line(text, dialogue_index, colors, theme)
 
 	# Order the dictionary keys to prevent CodeEdit from having issues
 	var ordered_colors: Dictionary = {}

@@ -54,3 +54,21 @@ Given each compiled line (as a `DMCompiledLine`) after it has been compiled.
 - `next_sibling_id: String = ""` - The ID of the next sibling line.
 - `next_id_after: String = ""` - The ID after this line if it belongs to a block (eg. conditions).
 - `notes: String = ""` - Any doc comments attached to this line.
+
+## \_highlight_line
+
+```gdscript
+func _highlight_line(text: String, dialogue_index: int, colors: Dictionary, theme: DMThemeValues) -> void:
+```
+
+Called by the dialogue editor for every dialogue and response line so the processor can highlight project-specific syntax. `text` is the raw line, `dialogue_index` is the offset where the spoken text starts, `theme` holds the editor's syntax colours and `colors` is the highlight map the `SyntaxHighlighter` will return. Add entries to `colors` keyed by character offset, in the same shape as `SyntaxHighlighter` does (character offset -> `{ color = Color }`).
+
+```gdscript
+func _highlight_line(text: String, dialogue_index: int, colors: Dictionary, theme: DMThemeValues) -> void:
+  var spoken: String = text.substr(dialogue_index).strip_edges()
+  if spoken.begins_with("$"):
+    var start: int = text.find(spoken, dialogue_index)
+    colors[start] = { color = theme.tags_color }
+    colors[start + spoken.length()] = { color = theme.text_color }
+```
+
