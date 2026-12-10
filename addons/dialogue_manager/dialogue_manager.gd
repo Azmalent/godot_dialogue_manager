@@ -786,10 +786,9 @@ func translate(data: Dictionary) -> String:
 		else:
 			return tr(static_id, "dialogue")
 	else:
-		if static_id.is_empty() or static_id == data.text:
-			return tr(data.text)
-		else:
-			return tr(data.text, static_id)
+		# Natural text keys always use the standard dialogue context. A static ID is a line
+		# reference (jumps, #once, etc.), not a translation context.
+		return tr(data.text, "dialogue")
 
 
 # Create a line of dialogue

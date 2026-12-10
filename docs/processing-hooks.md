@@ -58,7 +58,7 @@ Given each compiled line (as a `DMCompiledLine`) after it has been compiled.
 
 ### Custom translation contexts
 
-By default a line is translated with the `"dialogue"` context (or with its static ID as the context when **use static IDs as translation keys** is disabled). A processor can override that per line with `translation_context`:
+By default a line is translated with the `"dialogue"` context. A processor can override that per line with `translation_context`:
 
 ```gdscript
 extends DMDialogueProcessor
